@@ -1,137 +1,126 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-81D6829LG0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-81D6829LG0');
+  </script>
+
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="Self-supervised learning (SSL) techniques have recently produced outstanding results in learning visual representations from unlabeled videos. However, despite the importance of motion in supervised learning techniques for action recognition, SSL methods often do not explicitly consider motion information in videos. To address this issue, we propose MOFO (MOtion FOcused), a novel SSL method for focusing representation learning on the motion area of a video for action recognition.">
-  <meta property="og:title" content="MOFO: MOtion FOcused Self-Supervision for Video Understanding"/>
-  <meta property="og:description" content="Self-supervised learning (SSL) techniques have recently produced outstanding results in learning visual representations from unlabeled videos. However, despite the importance of motion in supervised learning techniques for action recognition, SSL methods often do not explicitly consider motion information in videos. To address this issue, we propose MOFO (MOtion FOcused), a novel SSL method for focusing representation learning on the motion area of a video for action recognition."/>
-  <meta property="og:url" content="https://andrewjohngilbert.github.io/mofo/"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="assets/teaser_fixed.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-
-  <meta name="twitter:title" content="MOFO: MOtion FOcused Self-Supervision for Video Understanding">
-  <meta name="twitter:description" content="Self-supervised learning (SSL) techniques have recently produced outstanding results in learning visual representations from unlabeled videos. However, despite the importance of motion in supervised learning techniques for action recognition, SSL methods often do not explicitly consider motion information in videos. To address this issue, we propose MOFO (MOtion FOcused), a novel SSL method for focusing representation learning on the motion area of a video for action recognition.">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
   <title>MOFO: MOtion FOcused Self-Supervision for Video Understanding</title>
-  <link rel="icon" type="image/x-icon" href="static/images/favicon-32x32.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
+  <meta name="description" content="Self-supervised learning (SSL) techniques have recently produced outstanding results in learning visual representations from unlabeled videos.">
+  <meta name="author" content="Mona Ahmadian, Frank Guerin, Andrew Gilbert">
+  <link rel="canonical" href="https://andrewjohngilbert.github.io/mofo/">
 
+  <!-- Sharing previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://andrewjohngilbert.github.io/mofo/">
+  <meta property="og:title" content="MOFO: MOtion FOcused Self-Supervision for Video Understanding">
+  <meta property="og:description" content="Self-supervised learning (SSL) techniques have recently produced outstanding results in learning visual representations from unlabeled videos.">
+  <meta property="og:image" content="https://andrewjohngilbert.github.io/mofo/assets/Mofo_Overview.jpg">
+  <meta property="og:image:width" content="3014">
+  <meta property="og:image:height" content="1875">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MOFO: MOtion FOcused Self-Supervision for Video Understanding">
+  <meta name="twitter:description" content="Self-supervised learning (SSL) techniques have recently produced outstanding results in learning visual representations from unlabeled videos.">
+  <meta name="twitter:image" content="https://andrewjohngilbert.github.io/mofo/assets/Mofo_Overview.jpg">
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="MOFO: MOtion FOcused Self-Supervision for Video Understanding">
+  <meta name="citation_author" content="Mona Ahmadian">
+  <meta name="citation_author" content="Frank Guerin">
+  <meta name="citation_author" content="Andrew Gilbert">
+  <meta name="citation_publication_date" content="2023">
+  <meta name="citation_conference_title" content="NeurIPS Workshop on Self-Supervised Learning: Theory and Practice">
+  <meta name="citation_pdf_url" content="https://andrewjohngilbert.github.io/mofo/assets/MOFO_MOtion_FOcused_Self-Supervision_for_Video_Paper.pdf">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "MOFO: MOtion FOcused Self-Supervision for Video Understanding",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Mona Ahmadian"
+      },
+      {
+        "@type": "Person",
+        "name": "Frank Guerin"
+      },
+      {
+        "@type": "Person",
+        "name": "Andrew Gilbert"
+      }
+    ],
+    "datePublished": "2023",
+    "url": "https://andrewjohngilbert.github.io/mofo/",
+    "description": "Self-supervised learning (SSL) techniques have recently produced outstanding results in learning visual representations from unlabeled videos.",
+    "image": "https://andrewjohngilbert.github.io/mofo/assets/Mofo_Overview.jpg",
+    "isPartOf": {
+      "@type": "CreativeWork",
+      "name": "NeurIPS Workshop on Self-Supervised Learning: Theory and Practice"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="static/images/favicon-32x32.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <link rel="stylesheet" href="static/css/project.css">
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+  <script defer src="static/js/project.js"></script>
 </head>
-<body>
+<body class="project-page">
 
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a href="https://andrewjohngilbert.github.io/">Andrew Gilbert</a>
+      <nav aria-label="Main site">
+        <a href="https://andrewjohngilbert.github.io/research/">Research</a>
+        <a href="https://andrewjohngilbert.github.io/publications/">Publications</a>
+        <a href="https://andrewjohngilbert.github.io/phd/">PhD opportunities</a>
+      </nav>
+    </div>
+  </div>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">MOFO: MOtion FOcused Self-Supervision for Video Understanding</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                <a href="https://www.linkedin.com/in/mona-ahmadian-57853521a/" target="_blank">Mona Ahmadian</a><sup></sup>,</span>
-                <span class="author-block">
-                    <a href="https://www.surrey.ac.uk/people/frank-guerin" target="_blank"> Frank Guerin</a><sup></sup>,</span>
-                  <span class="author-block">
-                    <a href="https://andrewjohngilbert.github.io/" target="_blank">Andrew Gilbert</a><sup></sup>,</span>
-                  <span class="author-block">
-                  </div>
-
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block">University of Surrey <br>37th Conference on Neural Information Processing Systems (NeurIPS 2023). Workshop: Self-Supervised
-                      Learning: Theory and Practice.</span>
-                
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href="https://andrewjohngilbert.github.io/mofo/assets/MOFO_MOtion_FOcused_Self-Supervision_for_Video_Paper.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                    <!-- Supplementary PDF link -->
-                  <span class="link-block">
-                      <a href="https://andrewjohngilbert.github.io/mofo/assets//MOFO_MOtion_FOcused_Self-Supervision_for_Video_SuppMat.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
-  
-                  <!-- Github link -->
-              <!--    <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-              -->
-
-                
-            </div>
-          </div>
-        </div>
+  <main>
+  <header class="project-header">
+    <div class="container">
+      <h1 class="publication-title">MOFO: MOtion FOcused Self-Supervision for Video Understanding</h1>
+      <div class="publication-authors">
+        <span class="author-block"><a href="https://www.linkedin.com/in/mona-ahmadian-57853521a/" target="_blank" rel="noopener">Mona Ahmadian</a>,</span>
+        <span class="author-block"><a href="https://www.surrey.ac.uk/people/frank-guerin" target="_blank" rel="noopener">Frank Guerin</a>,</span>
+        <span class="author-block"><a href="https://andrewjohngilbert.github.io/">Andrew Gilbert</a></span>
+      </div>
+      <div class="affiliations">
+        <span>University of Surrey</span>
+      </div>
+      <p class="venue">Neural Information Processing Systems (NeurIPS) 2023, Workshop on Self-Supervised Learning: Theory and Practice</p>
+      <div class="publication-links">
+        <a class="button" href="assets/MOFO_MOtion_FOcused_Self-Supervision_for_Video_Paper.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Paper</span></a>
+        <a class="button" href="assets/MOFO_MOtion_FOcused_Self-Supervision_for_Video_SuppMat.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Supplementary</span></a>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
+  <section class="section is-tight">
+    <div class="container is-max-desktop">
     <div class="hero-body">
-      <img src="assets/Mofo_Overview.jpg">
-      <h2 class="subtitle has-text-centered">
-        MOFO is a motion-focused self-supervised framework for action recognition.
-      </h2>
+      <img src="assets/Mofo_Overview.jpg" alt="MOFO is a motion-focused self-supervised framework for action recognition" width="3014" height="1875">
+      <p class="figure-caption">MOFO is a motion-focused self-supervised framework for action recognition.</p>
     </div>
   </div>
-</section>
-<!-- End teaser video -->
+  </section>
 
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
+  <section class="section is-band" id="abstract">
+    <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
@@ -143,65 +132,43 @@
       </div>
     </div>
   </div>
-</section>
-<!-- End paper abstract -->
+  </section>
 
-
-
-<!-- Paper poster -->
-
-  <section class="hero is-small is-light">
-  <div class="hero-body">
+  <section class="section" id="poster">
     <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <iframe  src="assets/MOFO_MOtion_FOcused_Self-Supervision_for_Video_Poster.pdf" width="100%" height="550">
-          </iframe>
-        
+      <h2 class="title is-3">Poster</h2>
+      <iframe class="document-embed" src="assets/MOFO_MOtion_FOcused_Self-Supervision_for_Video_Poster.pdf" title="Poster: MOFO: MOtion FOcused Self-Supervision for Video Understanding" loading="lazy"></iframe>
+      <div class="publication-links">
+        <a class="button" href="assets/MOFO_MOtion_FOcused_Self-Supervision_for_Video_Poster.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Open the poster</span></a>
       </div>
     </div>
   </section>
-<!--End paper poster -->
 
-
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@inproceedings{Ahmadian:NeurIPS:2023,
-        AUTHOR = Ahmadian, Mona and Guerin, Frank and Gilbert, Andrew",
-        TITLE = "MOFO: MOtion FOcused Self-Supervision for Video Understanding",
-        BOOKTITLE = " NeurIPS 2023 Workshop Self-Supervised Learning: Theory and Practice",
-        YEAR = "2023",
-        ​}</code></pre>
-    </div>
-</section>
-<!--End BibTex citation -->
-
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
+  <section class="section is-band" id="BibTeX">
+    <div class="container">
+      <h2 class="title is-3">BibTeX</h2>
+      <div class="bibtex-wrap">
+        <div class="bibtex-tools"><button class="button is-small copy-button" type="button" data-copy-bibtex>Copy BibTeX</button></div>
+        <pre><code id="bibtex">@inproceedings{Ahmadian:NeurIPS:2023,
+  author    = {Ahmadian, Mona and Guerin, Frank and Gilbert, Andrew},
+  title     = {MOFO: MOtion FOcused Self-Supervision for Video Understanding},
+  booktitle = {NeurIPS 2023 Workshop Self-Supervised Learning: Theory and Practice},
+  year      = {2023}
+}</code></pre>
       </div>
     </div>
-  </div>
-</footer>
+  </section>
+  </main>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+  <footer class="footer">
+    <p>Part of the research of <a href="https://andrewjohngilbert.github.io/">Dr Andrew Gilbert</a>, University of Surrey. See <a href="https://andrewjohngilbert.github.io/publications/">all publications</a>.</p>
+    <p class="share">Share this page:
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fandrewjohngilbert.github.io%2Fmofo%2F" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fandrewjohngilbert.github.io%2Fmofo%2F&amp;text=MOFO%3A%20MOtion%20FOcused%20Self-Supervision%20for%20Video%20Understanding" target="_blank" rel="noopener">X</a> ·
+      <button type="button" data-copy-link>Copy link</button>
+    </p>
+    <p>Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, adopted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>. Licensed under <a rel="license noopener" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</p>
+  </footer>
 
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</body>
+</html>
